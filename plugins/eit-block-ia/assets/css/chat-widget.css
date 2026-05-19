@@ -1,0 +1,271 @@
+/* ==========================================================================
+   EIT Block IA — Widget de chat flotante
+   ========================================================================== */
+
+/* Variables de diseño */
+:root {
+	--eit-ia-primary:     #2563eb;
+	--eit-ia-primary-h:   #1d4ed8;
+	--eit-ia-surface:     #ffffff;
+	--eit-ia-bg-user:     #2563eb;
+	--eit-ia-bg-bot:      #f1f5f9;
+	--eit-ia-bg-error:    #fef2f2;
+	--eit-ia-text:        #1e293b;
+	--eit-ia-text-muted:  #64748b;
+	--eit-ia-border:      #e2e8f0;
+	--eit-ia-radius:      16px;
+	--eit-ia-shadow:      0 8px 32px rgba(0, 0, 0, .14), 0 2px 8px rgba(0, 0, 0, .08);
+	--eit-ia-z:           99999;
+	--eit-ia-font:        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Wrapper raíz — posición fija en la esquina inferior derecha
+   -------------------------------------------------------------------------- */
+.eit-ia-widget {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	z-index: var(--eit-ia-z);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+	font-family: var(--eit-ia-font);
+}
+
+/* --------------------------------------------------------------------------
+   Botón flotante de activación
+   -------------------------------------------------------------------------- */
+.eit-ia-toggle {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: var(--eit-ia-primary);
+	color: #fff;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 16px rgba(37, 99, 235, .45);
+	transition: background .2s, transform .2s, box-shadow .2s;
+	flex-shrink: 0;
+}
+
+.eit-ia-toggle:hover,
+.eit-ia-toggle:focus-visible {
+	background: var(--eit-ia-primary-h);
+	transform: scale(1.08);
+	box-shadow: 0 6px 20px rgba(37, 99, 235, .55);
+	outline: none;
+}
+
+.eit-ia-toggle:focus-visible {
+	outline: 3px solid #93c5fd;
+	outline-offset: 2px;
+}
+
+/* Icono chat visible por defecto, icono cierre cuando está abierto */
+.eit-ia-icon-close { display: none; }
+
+.eit-ia-toggle[aria-expanded="true"] .eit-ia-icon-chat  { display: none; }
+.eit-ia-toggle[aria-expanded="true"] .eit-ia-icon-close { display: block; }
+
+/* --------------------------------------------------------------------------
+   Panel del chat
+   -------------------------------------------------------------------------- */
+.eit-ia-panel {
+	width: 340px;
+	max-width: calc(100vw - 48px);
+	height: 460px;
+	max-height: calc(100svh - 100px);
+	background: var(--eit-ia-surface);
+	border-radius: var(--eit-ia-radius);
+	box-shadow: var(--eit-ia-shadow);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--eit-ia-border);
+	animation: eit-ia-slide-up .22s ease;
+}
+
+.eit-ia-panel[hidden] {
+	display: none;
+}
+
+@keyframes eit-ia-slide-up {
+	from { opacity: 0; transform: translateY(12px) scale(.97); }
+	to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Cabecera */
+.eit-ia-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px;
+	background: var(--eit-ia-primary);
+	color: #fff;
+	flex-shrink: 0;
+}
+
+.eit-ia-title {
+	font-size: .9375rem;
+	font-weight: 600;
+	letter-spacing: .01em;
+}
+
+.eit-ia-close {
+	background: transparent;
+	border: none;
+	color: rgba(255,255,255,.8);
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 2px;
+	border-radius: 4px;
+	transition: color .15s;
+}
+
+.eit-ia-close:hover { color: #fff; }
+
+.eit-ia-close:focus-visible {
+	outline: 2px solid rgba(255,255,255,.7);
+	outline-offset: 2px;
+}
+
+/* Área de mensajes */
+.eit-ia-messages {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	padding: 14px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	scroll-behavior: smooth;
+}
+
+/* Scroll personalizado */
+.eit-ia-messages::-webkit-scrollbar { width: 4px; }
+.eit-ia-messages::-webkit-scrollbar-track { background: transparent; }
+.eit-ia-messages::-webkit-scrollbar-thumb { background: var(--eit-ia-border); border-radius: 2px; }
+
+/* Burbujas de mensaje */
+.eit-ia-msg {
+	max-width: 88%;
+	padding: 9px 13px;
+	border-radius: 12px;
+	font-size: .875rem;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.eit-ia-msg--user {
+	align-self: flex-end;
+	background: var(--eit-ia-bg-user);
+	color: #fff;
+	border-bottom-right-radius: 4px;
+}
+
+.eit-ia-msg--assistant {
+	align-self: flex-start;
+	background: var(--eit-ia-bg-bot);
+	color: var(--eit-ia-text);
+	border-bottom-left-radius: 4px;
+}
+
+.eit-ia-msg--error {
+	align-self: flex-start;
+	background: var(--eit-ia-bg-error);
+	color: #b91c1c;
+	border-radius: 8px;
+	font-size: .8125rem;
+}
+
+/* Indicador "pensando…" */
+.eit-ia-msg--thinking {
+	color: var(--eit-ia-text-muted);
+	font-style: italic;
+}
+
+/* Área de entrada */
+.eit-ia-input-area {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border-top: 1px solid var(--eit-ia-border);
+	background: var(--eit-ia-surface);
+	flex-shrink: 0;
+}
+
+.eit-ia-input {
+	flex: 1;
+	padding: 8px 12px;
+	border: 1px solid var(--eit-ia-border);
+	border-radius: 20px;
+	font-size: .875rem;
+	font-family: var(--eit-ia-font);
+	color: var(--eit-ia-text);
+	background: #f8fafc;
+	transition: border-color .15s, box-shadow .15s;
+	outline: none;
+}
+
+.eit-ia-input:focus {
+	border-color: var(--eit-ia-primary);
+	box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+	background: #fff;
+}
+
+.eit-ia-input:disabled {
+	opacity: .6;
+	cursor: not-allowed;
+}
+
+.eit-ia-send {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--eit-ia-primary);
+	color: #fff;
+	border: none;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: background .15s, transform .15s;
+}
+
+.eit-ia-send:hover:not(:disabled) {
+	background: var(--eit-ia-primary-h);
+	transform: scale(1.06);
+}
+
+.eit-ia-send:focus-visible {
+	outline: 3px solid #93c5fd;
+	outline-offset: 2px;
+}
+
+.eit-ia-send:disabled {
+	opacity: .5;
+	cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — pantallas pequeñas
+   -------------------------------------------------------------------------- */
+@media ( max-width: 480px ) {
+	.eit-ia-widget {
+		bottom: 16px;
+		right: 16px;
+	}
+
+	.eit-ia-panel {
+		width: calc(100vw - 32px);
+		height: 420px;
+	}
+}

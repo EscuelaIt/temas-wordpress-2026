@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "eit/block-ia",
+  "version": "1.0.0",
+  "title": "EIT IA Chat",
+  "category": "widgets",
+  "icon": "format-chat",
+  "description": "Añade un widget de chat flotante con IA (Claude) en la página.",
+  "keywords": [
+    "chat",
+    "ia",
+    "claude",
+    "asistente"
+  ],
+  "textdomain": "eit-block-ia",
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "reusable": false,
+    "color": {
+      "background": false,
+      "text": false
+    },
+    "spacing": {
+      "margin": false,
+      "padding": false
+    }
+  },
+  "attributes": {
+    "placeholder": {
+      "type": "string",
+      "default": "Escribe tus dudas"
+    }
+  },
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css"
+}

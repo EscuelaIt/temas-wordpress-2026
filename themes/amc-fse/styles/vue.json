@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Vue",
+  "settings": {
+    "layout": {
+      "contentSize": "1024px",
+      "wideSize": "1440px"
+    }
+  },
+  "styles": {
+    "color": {
+      "text": "#24015a",
+      "gradient": "linear-gradient(135deg, #42D397, #86ffcd)"
+    }
+  }
+}

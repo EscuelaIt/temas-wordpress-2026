@@ -1,0 +1,236 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+
+		"layout": {
+      "contentSize": "800px",
+      "wideSize": "1200px"
+    },
+
+
+		"blocks": {
+			"core/button": {
+				"border": {
+					"radius": true
+				}
+			}
+		},
+		"color": {
+			"background": true,
+			"link": true,
+			"text": true,
+
+			
+			"customDuotone": true,
+			"customGradient": true,
+
+			"defaultPalette": true,
+
+			"palette": [
+				{
+					"color": "#ffffff",
+					"name": "Base",
+					"slug": "base"
+				},
+				{
+					"color": "#000000",
+					"name": "Contrast",
+					"slug": "contrast"
+				},
+				{
+					"color": "#89CFF0",
+					"name": "Primary",
+					"slug": "primary"
+				}
+			],
+
+			"gradients": [
+				{
+					"gradient": "linear-gradient(to right, #42D397, #24015a)",
+					"name": "Vue",
+					"slug": "vue"
+				}
+			], 
+
+			"duotone": [
+				{
+					"colors": [
+						"#42D397",
+						"#24015a"
+					],
+					"name": "Vue Duotone",
+					"slug": "vue-duo"
+				}
+			]
+		},
+
+		"custom": {
+			"fontSize": {
+				"xl": "3rem",
+				"sm": "0.75rem"
+			},
+			"main": "#42D397"
+		},
+
+		"position": {
+			"sticky": true
+		},
+
+		"shadow": {
+			"defaultPresets": true,
+			"presets": [
+				{
+					"name": "Natural",
+					"slug": "natural",
+					"shadow": "6px 6px 9px rgba(0, 0, 0, 0.2)"
+				},
+				{
+					"name": "Deep",
+					"slug": "deep",
+					"shadow": "12px 12px 50px rgba(0, 0, 0, 0.4)"
+				},
+				{
+					"name": "Sharp",
+					"slug": "sharp",
+					"shadow": "6px 6px 0px rgba(0, 0, 0, 0.2)"
+				},
+				{
+					"name": "Outlined",
+					"slug": "outlined",
+					"shadow": "6px 6px 0px -3px rgba(255, 255, 255, 1), 6px 6px rgba(0, 0, 0, 1)"
+				},
+				{
+					"name": "Crisp",
+					"slug": "crisp",
+					"shadow": "6px 6px 0px rgba(0, 0, 0, 1)"
+				}
+			]
+		},
+
+		"typography": {
+			"customFontSize": true,
+			"dropCap": true,
+			"fontStyle": true,
+			"fontWeight": true,
+			"letterSpacing": true,
+			"lineHeight": false,
+			"textColumns": true,
+			"textDecoration": true,
+			"textTransform": true,
+			"writingMode": true,
+			"fontFamilies": [
+				{
+					"name": "Primary",
+					"slug": "primary",
+					"fontFamily": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif"
+				},
+				{
+					"name": "Secondary",
+					"slug": "secondary",
+					"fontFamily": "system-ui, sans-serif"
+				},
+				{
+					"name": "Beiruti",
+					"slug": "beiruti",
+					"fontFamily": "Beiruti, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Beiruti",
+							"fontStyle": "normal",
+							"fontWeight": "200 900",
+							"src": [
+								"file:./assets/fonts/beiruti/Beiruti-VariableFont_wght.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Montserrat",
+					"slug": "montserrat",
+					"fontFamily": "Montserrat, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Montserrat",
+							"fontStyle": "normal",
+							"fontWeight": "200 900",
+							"src": [
+								"file:./assets/fonts/montserrat/Montserrat-VariableFont_wght.ttf"
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"text": "#000000",
+			"background": "#f5f1ea"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var:preset|color|primary"
+				},
+				":hover": {
+					"color": {
+						"text": "var:custom|main"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"text": "#ffffff",
+					"background": "#aa3f33"
+				},
+				":hover": {
+					"color": {
+						"background": "rebeccapurple"
+					}
+				}
+			}
+		},
+		"blocks": {
+      "core/image": {
+        "css": "& img { filter:none !important; } & img:hover{ filter: var(--wp--preset--duotone--vue-duo) !important;}"
+      }
+    }
+	},
+	"customTemplates": [
+		{
+			"name": "content-canvas",
+			"title": "Content Canvas",
+			"postTypes": [
+				"page",
+				"post"
+			]
+		}
+	],
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		},
+		{
+			"name": "loop",
+			"title": "Loop",
+			"area": "general"
+		},
+		{
+			"name": "banner",
+			"title": "Banner",
+			"area": "general"
+		}
+	],
+	"patterns": [
+		"hero-banner-with-overlap-images"
+	]
+}

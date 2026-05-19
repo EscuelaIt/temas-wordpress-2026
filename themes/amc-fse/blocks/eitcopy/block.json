@@ -1,0 +1,16 @@
+{
+    "name": "acf/eitcopy",
+    "title": "EIT Copyright",
+    "description": "A custom block that uses ACF fields.",
+    "style": [ "file:./eitcopy.css" ],
+    "category": "widgets",
+    "icon": "wordpress",
+    "keywords": ["copyright", "quote"],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "eitcopy.php"
+    },
+    "supports": {
+        "anchor": true
+    }
+}

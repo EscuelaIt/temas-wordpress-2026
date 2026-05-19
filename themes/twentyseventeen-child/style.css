@@ -1,0 +1,41 @@
+/*
+Theme Name: Twenty-Seventeen Child
+Theme URI: http://example.com/twenty-seventeen
+Description: Twenty-Seventeen Child Theme
+Author: Your Name
+Author URI: http://example.com
+Template: twentyseventeen
+Version: 1.0.0
+*/
+
+@font-face {
+  font-family: 'Simpsonfont';
+  src: url('./assets/fonts/Simpsonfont DEMO.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* body * {
+  color: lime;
+} */
+
+.entry-title {
+  font-family: 'Simpsonfont', sans-serif;
+}
+
+.archive-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  background-image: url('https://thesimpsonsapi.com/clouds-bg.jpg');
+  background-position: center;
+  background-size: cover;
+  & h1.page-title {
+    font-size: 2rem;
+    color: yellow;
+    margin-block: 0;
+    font-family: 'Simpsonfont', sans-serif;
+  }
+}

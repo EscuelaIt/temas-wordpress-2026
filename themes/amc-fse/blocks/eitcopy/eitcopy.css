@@ -1,0 +1,3 @@
+.eitcopy:not(.has-custom-acf-color) {
+  color: var(--wp--custom--main);
+}

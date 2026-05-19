@@ -1,0 +1,25 @@
+/*
+Theme Name: AMC FSE
+Theme URI: https://example.com/amc-fse
+Author: AMC
+Author URI: https://example.com
+Description: Tema WordPress minimal i compatible amb Full Site Editing (FSE).
+Requires at least: 6.4
+Tested up to: 6.6
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: amc-fse
+Tags: full-site-editing, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style
+*/
+
+/* Estils base molt lleugers per mantenir coherencia visual inicial. */
+body {
+  margin: 0;
+}
+
+/* .wp-block-image.wp-duotone-vue-duo {
+  & img { filter:none !important; } 
+  & img:hover { filter: var(--wp--preset--duotone--vue-duo) !important;}
+} */

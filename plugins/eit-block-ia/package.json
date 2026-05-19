@@ -1,0 +1,16 @@
+{
+	"name": "eit-block-ia",
+	"version": "1.0.0",
+	"description": "EIT IA Chat Block for WordPress",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"packages-update": "wp-scripts packages-update"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}
